@@ -1,14 +1,30 @@
 {
+  "name": "cookie-mapper",
+  "version": "2.0.0",
+  "description": "Plataforma forense de auditoría AdTech: decodificación IAB TCF v2.2, intercepción RTB/Cookie Syncing, análisis topológico Neo4j y automatización RGPD.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "audit": "node src/batch-auditor.js",
+    "audit:reject": "node src/batch-auditor.js --mode=reject",
+    "audit:compare": "node src/batch-auditor.js --mode=compare",
     "dashboard": "node src/reports/generate-dashboard.js",
+    "dashboard:offline": "node src/reports/generate-dashboard.js --from-evidence",
     "rgpd": "node src/rgpd/legal-automator.js",
-    "reset-db": "node src/db/reset-db.js"
+    "rgpd:offline": "node src/rgpd/legal-automator.js --from-evidence",
+    "verify-evidence": "node src/utils/verify-evidence.js",
+    "targets": "node src/utils/top-sites-generator.js",
+    "reset-db": "node src/db/reset-db.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "lint:syntax": "node scripts/check-syntax.js"
   },
   "dependencies": {
     "@iabtechlabtcf/core": "^1.5.21",
     "dotenv": "^17.4.2",
     "neo4j-driver": "^6.2.0",
-    "playwright": "^1.61.1"
+    "playwright": "^1.61.1",
+    "tldts": "^7.6.10"
   }
 }

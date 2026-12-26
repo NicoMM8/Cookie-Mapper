@@ -1,18 +1,13 @@
-version: '3.8'
-
 services:
   neo4j:
-    image: neo4j:latest
+    image: neo4j:5-community
     container_name: cookie_mapper_neo4j
     ports:
-      - "7474:7474" # Interfaz web (Neo4j Browser)
-      - "7687:7687" # Protocolo Bolt (Conexión Node.js)
+      - "127.0.0.1:7474:7474" # Interfaz web (Neo4j Browser) solo en loopback
+      - "127.0.0.1:7687:7687" # Protocolo Bolt (Conexión Node.js) solo en loopback
     environment:
-      # Usamos la contraseña que pusiste en tu archivo .env
-      - NEO4J_AUTH=neo4j/17102002
-      # Aceptamos la licencia de la versión comunitaria
+      - NEO4J_AUTH=${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:?Define NEO4J_PASSWORD en .env}
       - NEO4J_ACCEPT_LICENSE_AGREEMENT=yes
     volumes:
-      # Guardamos los datos en tu disco duro para que no se borren si apagas el contenedor
       - ./neo4j_data:/data
     restart: unless-stopped

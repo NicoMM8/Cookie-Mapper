@@ -3,3 +3,4 @@ node_modules/
 neo4j_data/
 output/
 evidence/
+cache/
